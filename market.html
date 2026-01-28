@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offer - Маркет</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/pages/market.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+</head>
+<body>
+    <!-- Навигация (такая же как в index.html) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-bolt"></i>
+                OFFER
+            </a>
+            
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Поиск товаров, продавцов, услуг...">
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="market.html" class="nav-link active">
+                    <i class="fas fa-store"></i>
+                    Маркет
+                </a>
+                <a href="sellers.html" class="nav-link">
+                    <i class="fas fa-crown"></i>
+                    Топ продавцы
+                </a>
+                <a href="deals.html" class="nav-link">
+                    <i class="fas fa-fire"></i>
+                    Горячие сделки
+                </a>
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    Корзина <span class="cart-count">0</span>
+                </a>
+                <a href="login.html" class="btn btn-outline">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Войти
+                </a>
+                
+                <div class="theme-toggle-wrapper">
+                    <div class="theme-toggle"></div>
+                </div>
+            </div>
+            
+            <button class="btn btn-icon mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="market.html" class="mobile-menu-link active">
+                <i class="fas fa-store"></i>
+                Маркет
+            </a>
+            <a href="sellers.html" class="mobile-menu-link">
+                <i class="fas fa-crown"></i>
+                Топ продавцы
+            </a>
+            <a href="deals.html" class="mobile-menu-link">
+                <i class="fas fa-fire"></i>
+                Горячие сделки
+            </a>
+            <a href="cart.html" class="mobile-menu-link">
+                <i class="fas fa-shopping-cart"></i>
+                Корзина <span class="cart-badge">0</span>
+            </a>
+            <a href="login.html" class="mobile-menu-link">
+                <i class="fas fa-sign-in-alt"></i>
+                Войти
+            </a>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="market-page">
+        <div class="container">
+            <!-- Фильтры и сортировка -->
+            <div class="market-header">
+                <h1>🛒 Маркет</h1>
+                <p class="market-subtitle">Все товары и услуги в одном месте</p>
+                
+                <div class="market-controls">
+                    <div class="filters">
+                        <select class="filter-select">
+                            <option>Все категории</option>
+                            <option>Бусты и ранги</option>
+                            <option>Игровая валюта</option>
+                            <option>Аккаунты</option>
+                            <option>Скины и косметика</option>
+                        </select>
+                        
+                        <select class="filter-select">
+                            <option>Сначала популярные</option>
+                            <option>Сначала дешевые</option>
+                            <option>Сначала дорогие</option>
+                            <option>По рейтингу</option>
+                        </select>
+                    </div>
+                    
+                    <div class="view-toggle">
+                        <button class="view-btn active"><i class="fas fa-th-large"></i></button>
+                        <button class="view-btn"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Сетка товаров -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Товары будут здесь -->
+                <div class="loading-products">
+                    <p><i class="fas fa-spinner fa-spin"></i> Загрузка товаров...</p>
+                </div>
+            </div>
+            
+            <!-- Пагинация -->
+            <div class="pagination">
+                <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Offer</h3>
+                    <p>Ведущий маркетплейс игровых услуг</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="market.html">Маркет</a></li>
+                        <li><a href="rules.html">Правила</a></li>
+                        <li><a href="support.html">Поддержка</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Offer Marketplace</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="../scripts/main.js"></script>
+    <script>
+        // ТОВАРЫ ДЛЯ МАРКЕТА
+        const marketProducts = [
+            {
+                id: 1,
+                name: "Буст до Radiant Valorant",
+                price: 4999,
+                image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Бусты",
+                game: "Valorant",
+                rating: 4.5,
+                reviews: 128,
+                seller: "ProBooster",
+                badge: "HOT"
+            },
+            {
+                id: 2,
+                name: "1M золота WoW",
+                price: 2499,
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Валюта",
+                game: "World of Warcraft",
+                rating: 4.2,
+                reviews: 89,
+                seller: "GoldMaster"
+            },
+            {
+                id: 3,
+                name: "Аккаунт CS2 Global Elite",
+                price: 24999,
+                image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Аккаунты",
+                game: "Counter-Strike 2",
+                rating: 4.8,
+                reviews: 42,
+                seller: "CS2Pro",
+                badge: "NEW"
+            },
+            {
+                id: 4,
+                name: "Буст до Master Apex",
+                price: 6299,
+                image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Бусты",
+                game: "Apex Legends",
+                rating: 4.6,
+                reviews: 156,
+                seller: "ApexBoost",
+                badge: "-30%"
+            },
+            {
+                id: 5,
+                name: "1000 голды Diablo 4",
+                price: 1299,
+                image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Валюта",
+                game: "Diablo 4",
+                rating: 4.3,
+                reviews: 67,
+                seller: "DiabloShop"
+            },
+            {
+                id: 6,
+                name: "Ранг Challenger LoL",
+                price: 8999,
+                image: "https://images.unsplash.com/photo-1531816458010-fb768453ea86?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                category: "Бусты",
+                game: "League of Legends",
+                rating: 4.7,
+                reviews: 234,
+                seller: "LoLBoost",
+                badge: "HOT"
+            }
+        ];
+        
+        // ФУНКЦИЯ ДЛЯ ОТРИСОВКИ ТОВАРОВ
+        function renderProducts(products) {
+            const container = document.getElementById('productsGrid');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card scroll-animate';
+                
+                let badgeHTML = '';
+                if (product.badge) {
+                    badgeHTML = `<div class="product-badge ${product.badge === '-30%' ? 'sale' : product.badge.toLowerCase()}">${product.badge}</div>`;
+                }
+                
+                productCard.innerHTML = `
+                    ${badgeHTML}
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    
+                    <div class="product-content">
+                        <div class="product-header">
+                            <div>
+                                <h3 class="product-title">${product.name}</h3>
+                                <div class="product-category">
+                                    <i class="fas fa-tag"></i>
+                                    ${product.game}
+                                </div>
+                            </div>
+                            <div class="product-rating">
+                                <div class="rating-stars">
+                                    ${'<i class="fas fa-star"></i>'.repeat(Math.floor(product.rating))}
+                                    ${product.rating % 1 >= 0.5 ? '<i class="fas fa-star-half-alt"></i>' : ''}
+                                    ${'<i class="far fa-star"></i>'.repeat(5 - Math.ceil(product.rating))}
+                                </div>
+                                <span class="rating-count">(${product.reviews})</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-seller">
+                            <i class="fas fa-user"></i>
+                            <span class="seller-name">${product.seller}</span>
+                        </div>
+                        
+                        <div class="product-footer">
+                            <div class="product-price">${product.price.toLocaleString()} ₽</div>
+                            <div class="product-actions">
+                                <button class="btn btn-sm btn-outline like-btn" data-id="${product.id}">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="btn btn-sm btn-primary add-to-cart-btn"
+                                        data-id="${product.id}"
+                                        data-name="${product.name}"
+                                        data-price="${product.price}"
+                                        data-image="${product.image}">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(productCard);
+            });
+            
+            // Добавляем обработчики для новых кнопок
+            setTimeout(() => {
+                setupProductButtons();
+            }, 100);
+        }
+        
+        // ОБРАБОТЧИКИ КНОПОК ТОВАРОВ
+        function setupProductButtons() {
+            // Лайки
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    const isLiked = this.classList.contains('liked');
+                    
+                    if (isLiked) {
+                        this.innerHTML = '<i class="far fa-heart"></i>';
+                        this.classList.remove('liked');
+                    } else {
+                        this.innerHTML = '<i class="fas fa-heart"></i>';
+                        this.classList.add('liked');
+                        this.style.transform = 'scale(1.2)';
+                        setTimeout(() => this.style.transform = '', 200);
+                    }
+                });
+            });
+            
+            // В корзину (уже есть в main.js, но на всякий случай)
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (typeof Cart !== 'undefined') {
+                        const id = this.getAttribute('data-id');
+                        const name = this.getAttribute('data-name');
+                        const price = this.getAttribute('data-price');
+                        const image = this.getAttribute('data-image');
+                        
+                        Cart.add(id, name, price, 1, image);
+                        
+                        // Анимация кнопки
+                        const originalHTML = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check"></i>';
+                        this.classList.add('btn-success');
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalHTML;
+                            this.classList.remove('btn-success');
+                        }, 1000);
+                    } else {
+                        alert('Добавлено в корзину!');
+                    }
+                });
+            });
+        }
+        
+        // ЗАПУСК ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Market page loaded');
+            
+            // Показываем товары
+            renderProducts(marketProducts);
+            
+            // Фильтры
+            document.querySelectorAll('.filter-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    console.log('Filter changed:', this.value);
+                });
+            });
+            
+            // Переключение вида
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const isGrid = this.querySelector('.fa-th-large');
+                    const grid = document.getElementById('productsGrid');
+                    if (grid) {
+                        grid.className = isGrid ? 'products-grid' : 'products-list';
+                    }
+                });
+            });
+            
+            // Пагинация
+            document.querySelectorAll('.pagination-btn:not(:disabled)').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.querySelector('i')) return; // Стрелки
+                    
+                    document.querySelectorAll('.pagination-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    console.log('Page:', this.textContent);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

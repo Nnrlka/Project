@@ -1,0 +1,194 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="logo">
+            <i class="fas fa-bolt"></i>
+            OFFER
+        </a>
+        
+        <div class="search-bar">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Поиск товаров, продавцов, услуг...">
+                <div class="search-dropdown">
+                    <div class="search-suggestions">
+                        <div class="suggestion-category">
+                            <h4>Популярные запросы</h4>
+                            <a href="#" class="suggestion">Буст Valorant</a>
+                            <a href="#" class="suggestion">Золото WoW</a>
+                            <a href="#" class="suggestion">Аккаунт CS2</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="market.html" class="nav-link">
+                <i class="fas fa-store"></i>
+                Маркет
+            </a>
+            <a href="sellers.html" class="nav-link">
+                <i class="fas fa-crown"></i>
+                Топ продавцы
+            </a>
+            <a href="deals.html" class="nav-link">
+                <i class="fas fa-fire"></i>
+                Горячие сделки
+            </a>
+            <a href="support.html" class="nav-link">
+                <i class="fas fa-headset"></i>
+                Поддержка
+            </a>
+            <a href="rules.html" class="nav-link">
+                <i class="fas fa-book"></i>
+                Правила
+            </a>
+            
+            <a href="cart.html" class="nav-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </a>
+            
+            <div class="theme-toggle-wrapper">
+                <div class="theme-toggle"></div>
+            </div>
+            
+            <div class="user-menu">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                     alt="Профиль" class="user-avatar" id="userAvatar">
+                
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="profile.html" class="dropdown-item">
+                        <i class="fas fa-user"></i>
+                        Профиль
+                    </a>
+                    <a href="orders.html" class="dropdown-item">
+                        <i class="fas fa-box"></i>
+                        Мои заказы
+                    </a>
+                    <a href="wallet.html" class="dropdown-item">
+                        <i class="fas fa-wallet"></i>
+                        Кошелек
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn btn-icon mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Мобильное меню -->
+<div class="mobile-menu">
+    <div class="mobile-menu-content">
+        <a href="market.html" class="mobile-menu-link">
+            <i class="fas fa-store"></i>
+            Маркет
+        </a>
+        <a href="sellers.html" class="mobile-menu-link">
+            <i class="fas fa-crown"></i>
+            Топ продавцы
+        </a>
+        <a href="deals.html" class="mobile-menu-link">
+            <i class="fas fa-fire"></i>
+            Горячие сделки
+        </a>
+        <a href="support.html" class="mobile-menu-link">
+            <i class="fas fa-headset"></i>
+            Поддержка
+        </a>
+        <a href="rules.html" class="mobile-menu-link">
+            <i class="fas fa-book"></i>
+            Правила
+        </a>
+        <a href="cart.html" class="mobile-menu-link">
+            <i class="fas fa-shopping-cart"></i>
+            Корзина <span class="cart-badge">0</span>
+        </a>
+        <a href="profile.html" class="mobile-menu-link">
+            <i class="fas fa-user"></i>
+            Профиль
+        </a>
+        <a href="#" class="mobile-menu-link logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            Выйти
+        </a>
+    </div>
+</div>
+
+<style>
+    /* Добавьте эти стили в main.css */
+    .search-suggestions {
+        padding: 1rem;
+    }
+    
+    .suggestion-category h4 {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+    
+    .suggestion {
+        display: block;
+        padding: 0.5rem;
+        color: var(--text-primary);
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+        transition: all var(--transition-fast);
+    }
+    
+    .suggestion:hover {
+        background: var(--bg-secondary);
+    }
+    
+    .dropdown-divider {
+        height: 1px;
+        background: var(--border-color);
+        margin: 0.5rem 0;
+    }
+</style>
+
+<script>
+    // Инициализация меню пользователя
+    document.addEventListener('DOMContentLoaded', function() {
+        const userAvatar = document.getElementById('userAvatar');
+        const userDropdown = document.getElementById('userDropdown');
+        
+        if (userAvatar && userDropdown) {
+            userAvatar.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userDropdown.classList.toggle('show');
+            });
+            
+            // Закрытие при клике вне меню
+            document.addEventListener('click', function() {
+                userDropdown.classList.remove('show');
+            });
+            
+            // Предотвращение закрытия при клике внутри меню
+            userDropdown.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        }
+        
+        // Выход из аккаунта
+        const logoutBtns = document.querySelectorAll('.logout-btn');
+        logoutBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('Вы уверены, что хотите выйти?')) {
+                    localStorage.removeItem('userToken');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    });
+</script>

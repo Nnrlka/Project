@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offer - Маркетплейс игровых услуг</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Логотип -->
+            <a href="index.html" class="logo">
+                <i class="fas fa-bolt"></i>
+                OFFER
+            </a>
+            
+            <!-- Поиск -->
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Поиск товаров, продавцов, услуг...">
+                    <div class="search-dropdown">
+                        <!-- Результаты поиска будут здесь -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Навигационные ссылки -->
+            <div class="nav-links">
+                <a href="market.html" class="nav-link active">
+                    <i class="fas fa-store"></i>
+                    Маркет
+                </a>
+                <a href="sellers.html" class="nav-link">
+                    <i class="fas fa-crown"></i>
+                    Топ продавцы
+                </a>
+                <a href="deals.html" class="nav-link">
+                    <i class="fas fa-fire"></i>
+                    Горячие сделки
+                </a>
+                <a href="support.html" class="nav-link">
+                    <i class="fas fa-headset"></i>
+                    Поддержка
+                </a>
+                <a href="rules.html" class="nav-link">
+                    <i class="fas fa-book"></i>
+                    Правила
+                </a>
+                
+                <!-- Корзина -->
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+                
+                <!-- Переключатель темы -->
+                <div class="theme-toggle-wrapper">
+                    <div class="theme-toggle"></div>
+                </div>
+                
+                <!-- Кнопка входа -->
+                <a href="login.html" class="btn btn-outline">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Войти
+                </a>
+            </div>
+            
+            <!-- Мобильное меню -->
+            <button class="btn btn-icon mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Мобильное меню (скрытое) -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="market.html" class="mobile-menu-link">
+                <i class="fas fa-store"></i>
+                Маркет
+            </a>
+            <a href="sellers.html" class="mobile-menu-link">
+                <i class="fas fa-crown"></i>
+                Топ продавцы
+            </a>
+            <a href="deals.html" class="mobile-menu-link">
+                <i class="fas fa-fire"></i>
+                Горячие сделки
+            </a>
+            <a href="support.html" class="mobile-menu-link">
+                <i class="fas fa-headset"></i>
+                Поддержка
+            </a>
+            <a href="rules.html" class="mobile-menu-link">
+                <i class="fas fa-book"></i>
+                Правила
+            </a>
+            <a href="cart.html" class="mobile-menu-link">
+                <i class="fas fa-shopping-cart"></i>
+                Корзина <span class="cart-badge">3</span>
+            </a>
+            <a href="login.html" class="mobile-menu-link">
+                <i class="fas fa-sign-in-alt"></i>
+                Войти
+            </a>
+        </div>
+    </div>
+
+    <!-- Главный контент -->
+    <main class="main-content">
+        <!-- Hero секция -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Лучший <span class="gradient-text">маркетплейс</span><br>
+                        для игровых услуг
+                    </h1>
+                    
+                    <p class="hero-subtitle">
+                        Покупайте и продавайте бусты, внутриигровые предметы, аккаунты<br>
+                        и другие услуги безопасно и с гарантией
+                    </p>
+                    
+                    <!-- Статистика -->
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">12,847</span>
+                            <span class="stat-label">покупателей онлайн</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5,632</span>
+                            <span class="stat-label">продавцов</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">289,154</span>
+                            <span class="stat-label">успешных сделок</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Кнопки действий -->
+                    <div class="hero-actions">
+                        <a href="market.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-shopping-bag"></i>
+                            Начать покупки
+                        </a>
+                        <a href="tutorial.html" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-play-circle"></i>
+                            Как продавать
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Категории -->
+        <section class="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Популярные категории</h2>
+                    <p class="section-subtitle">Выберите интересующую вас категорию услуг</p>
+                </div>
+                
+                <div class="categories-grid">
+                    <!-- Категория 1 -->
+                    <div class="category-card scroll-animate" data-delay="0.1s">
+                        <div class="category-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="category-title">Бусты и ранги</h3>
+                        <p class="category-count">4,892 предложения</p>
+                    </div>
+                    
+                    <!-- Категория 2 -->
+                    <div class="category-card scroll-animate" data-delay="0.2s">
+                        <div class="category-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h3 class="category-title">Внутриигровая валюта</h3>
+                        <p class="category-count">3,745 предложений</p>
+                    </div>
+                    
+                    <!-- Категория 3 -->
+                    <div class="category-card scroll-animate" data-delay="0.3s">
+                        <div class="category-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 class="category-title">Аккаунты</h3>
+                        <p class="category-count">2,156 предложений</p>
+                    </div>
+                    
+                    <!-- Категория 4 -->
+                    <div class="category-card scroll-animate" data-delay="0.4s">
+                        <div class="category-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h3 class="category-title">Достижения</h3>
+                        <p class="category-count">1,843 предложения</p>
+                    </div>
+                    
+                    <!-- Категория 5 -->
+                    <div class="category-card scroll-animate" data-delay="0.5s">
+                        <div class="category-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="category-title">Командные услуги</h3>
+                        <p class="category-count">892 предложения</p>
+                    </div>
+                    
+                    <!-- Категория 6 -->
+                    <div class="category-card scroll-animate" data-delay="0.6s">
+                        <div class="category-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="category-title">Косметика и скины</h3>
+                        <p class="category-count">3,421 предложение</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Горячие сделки -->
+        <section class="products">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🔥 Горячие сделки</h2>
+                    <p class="section-subtitle">Самые выгодные предложения недели</p>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- Товар 1 -->
+                    <div class="product-card scroll-animate">
+                        <div class="product-badge hot">HOT</div>
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Буст в Valorant" class="product-image">
+                        
+                        <div class="product-content">
+                            <div class="product-header">
+                                <div>
+                                    <h3 class="product-title">Буст до Radiant</h3>
+                                    <div class="product-category">
+                                        <i class="fas fa-tag"></i>
+                                        Valorant
+                                    </div>
+                                </div>
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="rating-count">(128)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="product-seller">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Продавец" class="seller-avatar">
+                                <span class="seller-name">ProBooster</span>
+                                <span class="seller-status online"></span>
+                            </div>
+                            
+                            <p class="product-description">
+                                Быстрый и безопасный буст до ранга Radiant с гарантией сохранения аккаунта. Опытные игроки в топ-500.
+                            </p>
+                            
+                            <div class="product-footer">
+                                <div class="product-price">4,999 ₽</div>
+                                <div class="product-actions">
+                                    <button class="btn btn-sm btn-outline">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 2 -->
+                    <div class="product-card scroll-animate" data-delay="0.1s">
+                        <div class="product-badge new">NEW</div>
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Золото WoW" class="product-image">
+                        
+                        <div class="product-content">
+                            <div class="product-header">
+                                <div>
+                                    <h3 class="product-title">1M золота WoW</h3>
+                                    <div class="product-category">
+                                        <i class="fas fa-tag"></i>
+                                        World of Warcraft
+                                    </div>
+                                </div>
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="rating-count">(89)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="product-seller">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Продавец" class="seller-avatar">
+                                <span class="seller-name">GoldMaster</span>
+                                <span class="seller-status online"></span>
+                            </div>
+                            
+                            <p class="product-description">
+                                1 миллион золота на любой сервер WoW. Быстрая доставка в течение 15 минут. 100% безопасно.
+                            </p>
+                            
+                            <div class="product-footer">
+                                <div class="product-price">2,499 ₽</div>
+                                <div class="product-actions">
+                                    <button class="btn btn-sm btn-outline">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 3 -->
+                    <div class="product-card scroll-animate" data-delay="0.2s">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Аккаунт CS2" class="product-image">
+                        
+                        <div class="product-content">
+                            <div class="product-header">
+                                <div>
+                                    <h3 class="product-title">Аккаунт CS2 Global Elite</h3>
+                                    <div class="product-category">
+                                        <i class="fas fa-tag"></i>
+                                        Counter-Strike 2
+                                    </div>
+                                </div>
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="rating-count">(42)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="product-seller">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Продавец" class="seller-avatar">
+                                <span class="seller-name">CS2Pro</span>
+                                <span class="seller-status offline"></span>
+                            </div>
+                            
+                            <p class="product-description">
+                                Премиум аккаунт с рангом Global Elite, 10 ножами, перчатками и полным доступом к Prime.
+                            </p>
+                            
+                            <div class="product-footer">
+                                <div class="product-price">24,999 ₽</div>
+                                <div class="product-actions">
+                                    <button class="btn btn-sm btn-outline">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 4 -->
+                    <div class="product-card scroll-animate" data-delay="0.3s">
+                        <div class="product-badge hot">-30%</div>
+                        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Ранги Apex" class="product-image">
+                        
+                        <div class="product-content">
+                            <div class="product-header">
+                                <div>
+                                    <h3 class="product-title">Буст до Master Apex</h3>
+                                    <div class="product-category">
+                                        <i class="fas fa-tag"></i>
+                                        Apex Legends
+                                    </div>
+                                </div>
+                                <div class="product-rating">
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="rating-count">(156)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="product-seller">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                     alt="Продавец" class="seller-avatar">
+                                <span class="seller-name">ApexBoost</span>
+                                <span class="seller-status online"></span>
+                            </div>
+                            
+                            <p class="product-description">
+                                Быстрый буст до ранга Master в текущем сезоне. Играем только на вашем аккаунте с VPN.
+                            </p>
+                            
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span style="text-decoration: line-through; opacity: 0.6; font-size: 1rem;">8,999 ₽</span>
+                                    <br>
+                                    6,299 ₽
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-sm btn-outline">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <a href="market.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-arrow-right"></i>
+                        Смотреть все предложения
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Почему выбирают Offer?</h2>
+                    <p class="section-subtitle">Мы обеспечиваем безопасность и удобство для всех участников</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card glass-container scroll-animate">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Безопасные сделки</h3>
+                        <p>Гарантия возврата средств и защита от мошенников. Все продавцы проходят верификацию.</p>
+                    </div>
+                    
+                    <div class="feature-card glass-container scroll-animate" data-delay="0.1s">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Мгновенная доставка</h3>
+                        <p>90% товаров доставляются автоматически в течение 5 минут после оплаты.</p>
+                    </div>
+                    
+                    <div class="feature-card glass-container scroll-animate" data-delay="0.2s">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Поддержка 24/7</h3>
+                        <p>Круглосуточная техническая поддержка и помощь в решении любых вопросов.</p>
+                    </div>
+                    
+                    <div class="feature-card glass-container scroll-animate" data-delay="0.3s">
+                        <div class="feature-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <h3>Низкие комиссии</h3>
+                        <p>Минимальные комиссии для продавцов - от 5%. Самые выгодные условия на рынке.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Топ продавцы -->
+        <section class="top-sellers">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🏆 Топ продавцы</h2>
+                    <p class="section-subtitle">Проверенные продавцы с лучшими отзывами</p>
+                </div>
+                
+                <div class="sellers-grid">
+                    <div class="seller-card scroll-animate">
+                        <div class="seller-card-header">
+                            <div class="seller-rank">1</div>
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" 
+                                 alt="Продавец" class="seller-avatar-large">
+                            <div class="seller-verified">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="seller-card-body">
+                            <h3>ProBooster</h3>
+                            <div class="seller-rating">
+                                <i class="fas fa-star"></i>
+                                4.9 (2,847 отзывов)
+                            </div>
+                            <div class="seller-stats">
+                                <div class="seller-stat">
+                                    <span class="stat-value">5,632</span>
+                                    <span class="stat-label">сделок</span>
+                                </div>
+                                <div class="seller-stat">
+                                    <span class="stat-value">99.7%</span>
+                                    <span class="stat-label">успешно</span>
+                                </div>
+                            </div>
+                            <a href="seller.html" class="btn btn-sm btn-outline w-full">Профиль</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Добавьте еще продавцов по аналогии -->
+                </div>
+                
+                <div class="text-center mt-6">
+                    <a href="sellers.html" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-crown"></i>
+                        Все топ продавцы
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Offer</h3>
+                    <p>Ведущий маркетплейс игровых услуг с 2023 года. Безопасность, скорость и надежность.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Покупателям</h3>
+                    <ul class="footer-links">
+                        <li><a href="market.html"><i class="fas fa-chevron-right"></i> Маркет</a></li>
+                        <li><a href="deals.html"><i class="fas fa-chevron-right"></i> Горячие сделки</a></li>
+                        <li><a href="sellers.html"><i class="fas fa-chevron-right"></i> Топ продавцы</a></li>
+                        <li><a href="rules.html"><i class="fas fa-chevron-right"></i> Правила</a></li>
+                        <li><a href="support.html"><i class="fas fa-chevron-right"></i> Поддержка</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Продавцам</h3>
+                    <ul class="footer-links">
+                        <li><a href="tutorial.html"><i class="fas fa-chevron-right"></i> Как продавать</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Регистрация продавца</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Комиссии</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Гарантии</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@offer.market"><i class="fas fa-envelope"></i> support@offer.market</a></li>
+                        <li><a href="#"><i class="fas fa-headset"></i> Онлайн-чат</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Договор оферты</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    © 2024 Offer Marketplace. Все права защищены.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#">Политика безопасности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Чат виджет -->
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chatToggle">
+            <i class="fas fa-comment-dots"></i>
+            <span class="chat-badge">3</span>
+        </button>
+        
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-seller-info">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                         alt="Продавец" class="chat-seller-avatar">
+                    <div>
+                        <div class="chat-seller-name">ProBooster</div>
+                        <div class="chat-seller-status">
+                            <i class="fas fa-circle"></i> онлайн
+                        </div>
+                    </div>
+                </div>
+                <button class="chat-close" id="chatClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chat-body" id="chatBody">
+                <!-- Сообщения будут здесь -->
+            </div>
+            
+            <div class="chat-footer">
+                <div class="chat-input-group">
+                    <input type="text" class="chat-input" placeholder="Напишите сообщение..." id="chatInput">
+                    <button class="chat-send-btn" id="chatSend">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+    <script src="scripts/effects.js"></script>
+    <script src="scripts/chat.js"></script>
+    
+    <script>
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Мобильное меню
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuToggle && mobileMenu) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+            
+            // Чат
+            const chatToggle = document.getElementById('chatToggle');
+            const chatWindow = document.getElementById('chatWindow');
+            const chatClose = document.getElementById('chatClose');
+            
+            if (chatToggle && chatWindow) {
+                chatToggle.addEventListener('click', function() {
+                    chatWindow.classList.toggle('active');
+                });
+                
+                if (chatClose) {
+                    chatClose.addEventListener('click', function() {
+                        chatWindow.classList.remove('active');
+                    });
+                }
+            }
+            
+            // Добавление товаров в корзину
+            const addToCartButtons = document.querySelectorAll('.product-actions .btn-primary');
+            const cartCount = document.querySelector('.cart-count');
+            const cartBadge = document.querySelector('.cart-badge');
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    let currentCount = parseInt(cartCount.textContent);
+                    cartCount.textContent = currentCount + 1;
+                    
+                    if (cartBadge) {
+                        cartBadge.textContent = currentCount + 1;
+                    }
+                    
+                    // Анимация добавления
+                    button.innerHTML = '<i class="fas fa-check"></i>';
+                    button.classList.add('btn-success');
+                    button.classList.remove('btn-primary');
+                    
+                    setTimeout(() => {
+                        button.innerHTML = '<i class="fas fa-cart-plus"></i>';
+                        button.classList.remove('btn-success');
+                        button.classList.add('btn-primary');
+                    }, 1000);
+                });
+            });
+            
+            // Анимация появления при скролле
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            document.querySelectorAll('.scroll-animate').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>

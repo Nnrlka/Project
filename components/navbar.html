@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Навигация - OFFER</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 🔧 ОСНОВНЫЕ СТИЛИ НАВБАРА */
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: all 0.2s ease;
+        }
+        
+        .dark-theme {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --border-color: #374151;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        
+        /* 🔧 НАВБАР */
+        .navbar {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(var(--bg-primary-rgb), 0.95);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        /* 🔧 ЛОГОТИП */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-1px);
+        }
+        
+        .logo i {
+            font-size: 1.75rem;
+            color: var(--primary);
+        }
+        
+        /* 🔧 ПОИСК */
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .search-input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            z-index: 2;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            background: var(--bg-secondary);
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--bg-primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+        
+        .search-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            margin-top: 0.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .search-input:focus + .search-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* 🔧 НАВИГАЦИЯ */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(124, 58, 237, 0.1);
+        }
+        
+        /* 🔧 КОРЗИНА */
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* 🔧 ТЕМА */
+        .theme-toggle-wrapper {
+            position: relative;
+            width: 44px;
+            height: 24px;
+        }
+        
+        .theme-toggle {
+            width: 44px;
+            height: 24px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s ease;
+        }
+        
+        .dark-theme .theme-toggle::after {
+            transform: translateX(20px);
+        }
+        
+        /* 🔧 ПРОФИЛЬ */
+        .user-menu {
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .user-avatar:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            width: 240px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 0;
+            transition: var(--transition);
+        }
+        
+        .dropdown-item:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            color: var(--text-secondary);
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 0.5rem 0;
+        }
+        
+        /* 🔧 МОБИЛЬНОЕ МЕНЮ */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--bg-primary);
+            border-left: 1px solid var(--border-color);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.show {
+            right: 0;
+        }
+        
+        .mobile-menu-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .mobile-menu-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-link:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* 🔧 АДАПТИВ */
+        @media (max-width: 1100px) {
+            .search-bar {
+                max-width: 400px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .nav-link span:not(.cart-count) {
+                display: none;
+            }
+            
+            .nav-link {
+                padding: 0.75rem;
+            }
+            
+            .nav-link i {
+                font-size: 1.25rem;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .nav-links > *:not(.mobile-menu-toggle) {
+                display: none !important;
+            }
+            
+            .search-bar {
+                flex: 1;
+                margin: 0 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .logo span {
+                display: none;
+            }
+            
+            .search-bar {
+                margin: 0 0.5rem;
+            }
+            
+            .mobile-menu {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🔧 НАВБАР -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- ЛОГОТИП -->
+            <a href="/" class="logo"> <!-- ФИКС: было href="../index.html" -->
+                <i class="fas fa-bolt"></i>
+                <span>OFFER</span>
+            </a>
+            
+            <!-- ПОИСК -->
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Поиск товаров, продавцов..." id="searchInput">
+                    
+                    <div class="search-dropdown" id="searchDropdown">
+                        <div class="search-suggestions">
+                            <div class="suggestion-category">
+                                <h4>Популярные запросы</h4>
+                                <a href="/market?q=valorant" class="suggestion">Буст Valorant</a> <!-- ФИКС -->
+                                <a href="/market?q=wow" class="suggestion">Золото WoW</a> <!-- ФИКС -->
+                                <a href="/market?q=cs2" class="suggestion">Аккаунт CS2</a> <!-- ФИКС -->
+                                <a href="/market?q=diablo" class="suggestion">Предметы Diablo 4</a> <!-- ФИКС -->
+                                <a href="/market?q=steam" class="suggestion">Steam аккаунты</a> <!-- ФИКС -->
+                            </div>
+                            <div class="suggestion-category">
+                                <h4>Категории</h4>
+                                <a href="/market?cat=games" class="suggestion">Игры</a> <!-- ФИКС -->
+                                <a href="/market?cat=accounts" class="suggestion">Аккаунты</a> <!-- ФИКС -->
+                                <a href="/market?cat=services" class="suggestion">Услуги</a> <!-- ФИКС -->
+                                <a href="/market?cat=currency" class="suggestion">Игровая валюта</a> <!-- ФИКС -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ОСНОВНЫЕ ССЫЛКИ -->
+            <div class="nav-links">
+                <a href="/market" class="nav-link" id="marketLink"> <!-- ФИКС: было href="market.html" -->
+                    <i class="fas fa-store"></i>
+                    <span>Маркет</span>
+                </a>
+                
+                <a href="/deals" class="nav-link" id="dealsLink"> <!-- ФИКС: было href="deals.html" -->
+                    <i class="fas fa-fire"></i>
+                    <span>Акции</span>
+                </a>
+                
+                <a href="/sellers" class="nav-link" id="sellersLink"> <!-- ФИКС: было href="sellers.html" -->
+                    <i class="fas fa-crown"></i>
+                    <span>Продавцы</span>
+                </a>
+                
+                <a href="/support" class="nav-link" id="supportLink"> <!-- ФИКС: было href="support.html" -->
+                    <i class="fas fa-headset"></i>
+                    <span>Поддержка</span>
+                </a>
+                
+                <!-- КОРЗИНА -->
+                <a href="/cart" class="nav-link" id="cartLink"> <!-- ФИКС: было href="cart.html" -->
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Корзина</span>
+                    <span class="cart-count" id="cartCounter">0</span>
+                </a>
+                
+                <!-- ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ -->
+                <div class="theme-toggle-wrapper">
+                    <div class="theme-toggle" id="themeToggle"></div>
+                </div>
+                
+                <!-- ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ -->
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=Пользователь&background=7c3aed&color=fff&size=100" 
+                         alt="Профиль" class="user-avatar" id="userAvatar">
+                    
+                    <div class="dropdown-menu" id="userDropdown">
+                        <!-- Информация о пользователе -->
+                        <div class="dropdown-item" style="pointer-events: none; border-bottom: 1px solid var(--border-color);">
+                            <div style="flex: 1;">
+                                <strong id="dropdownUserName">Гость</strong>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;" id="dropdownUserEmail">
+                                    Войдите в аккаунт
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="/profile" class="dropdown-item"> <!-- ФИКС: было href="profile.html" -->
+                            <i class="fas fa-user"></i>
+                            Профиль
+                        </a>
+                        
+                        <a href="/orders" class="dropdown-item"> <!-- ФИКС: было href="orders.html" -->
+                            <i class="fas fa-box"></i>
+                            Мои заказы
+                        </a>
+                        
+                        <a href="/wallet" class="dropdown-item"> <!-- ФИКС: было href="wallet.html" -->
+                            <i class="fas fa-wallet"></i>
+                            Кошелёк
+                            <span style="margin-left: auto; font-size: 0.9rem; color: var(--primary);" id="walletBalance">0 ₽</span>
+                        </a>
+                        
+                        <a href="/tutorial" class="dropdown-item"> <!-- ФИКС: было href="tutorial.html" -->
+                            <i class="fas fa-graduation-cap"></i>
+                            Как покупать
+                        </a>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <a href="/login" class="dropdown-item" id="loginDropdownItem"> <!-- ФИКС: было href="login.html" -->
+                            <i class="fas fa-sign-in-alt"></i>
+                            Войти
+                        </a>
+                        
+                        <a href="/register" class="dropdown-item" id="registerDropdownItem"> <!-- ФИКС: было href="register.html" -->
+                            <i class="fas fa-user-plus"></i>
+                            Регистрация
+                        </a>
+                        
+                        <a href="#" class="dropdown-item" id="logoutDropdownItem" style="display: none; color: #ef4444;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Выйти
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- КНОПКА МОБИЛЬНОГО МЕНЮ -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- МОБИЛЬНОЕ МЕНЮ -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="/market" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-store"></i>
+                Маркет
+            </a>
+            
+            <a href="/deals" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-fire"></i>
+                Акции
+            </a>
+            
+            <a href="/sellers" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-crown"></i>
+                Продавцы
+            </a>
+            
+            <a href="/cart" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-shopping-cart"></i>
+                Корзина
+                <span class="cart-count" id="mobileCartCounter">0</span>
+            </a>
+            
+            <a href="/profile" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-user"></i>
+                Профиль
+            </a>
+            
+            <a href="/orders" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-box"></i>
+                Мои заказы
+            </a>
+            
+            <a href="/wallet" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-wallet"></i>
+                Кошелёк
+            </a>
+            
+            <a href="/support" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-headset"></i>
+                Поддержка
+            </a>
+            
+            <a href="/rules" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-book"></i>
+                Правила
+            </a>
+            
+            <a href="/tutorial" class="mobile-menu-link"> <!-- ФИКС -->
+                <i class="fas fa-graduation-cap"></i>
+                Как покупать
+            </a>
+            
+            <div class="dropdown-divider" style="margin: 1rem 0;"></div>
+            
+            <a href="/login" class="mobile-menu-link" id="mobileLoginLink"> <!-- ФИКС -->
+                <i class="fas fa-sign-in-alt"></i>
+                Войти
+            </a>
+            
+            <a href="/register" class="mobile-menu-link" id="mobileRegisterLink"> <!-- ФИКС -->
+                <i class="fas fa-user-plus"></i>
+                Регистрация
+            </a>
+            
+            <a href="#" class="mobile-menu-link" id="mobileLogoutLink" style="color: #ef4444; display: none;">
+                <i class="fas fa-sign-out-alt"></i>
+                Выйти
+            </a>
+        </div>
+    </div>
+    
+    <!-- ОВЕРЛЕЙ ДЛЯ МОБИЛЬНОГО МЕНЮ -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <script>
+        // 🔧 ОСНОВНОЙ СКРИПТ ДЛЯ НАВБАРА
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Navbar loaded');
+            
+            // 🔧 ИНИЦИАЛИЗАЦИЯ ПЕРЕМЕННЫХ
+            const userAvatar = document.getElementById('userAvatar');
+            const userDropdown = document.getElementById('userDropdown');
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const themeToggle = document.getElementById('themeToggle');
+            const searchInput = document.getElementById('searchInput');
+            const searchDropdown = document.getElementById('searchDropdown');
+            const cartCounter = document.getElementById('cartCounter');
+            const mobileCartCounter = document.getElementById('mobileCartCounter');
+            
+            // 🔧 ПОЛЬЗОВАТЕЛЬСКОЕ МЕНЮ
+            if (userAvatar && userDropdown) {
+                userAvatar.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('show');
+                    updateUserDropdown();
+                });
+                
+                // Закрытие при клике вне меню
+                document.addEventListener('click', function(e) {
+                    if (!userDropdown.contains(e.target) && !userAvatar.contains(e.target)) {
+                        userDropdown.classList.remove('show');
+                    }
+                });
+            }
+            
+            // 🔧 ОБНОВЛЕНИЕ ИНФОРМАЦИИ О ПОЛЬЗОВАТЕЛЕ
+            function updateUserDropdown() {
+                const user = JSON.parse(localStorage.getItem('offer_user') || 'null');
+                const userName = document.getElementById('dropdownUserName');
+                const userEmail = document.getElementById('dropdownUserEmail');
+                const loginItem = document.getElementById('loginDropdownItem');
+                const registerItem = document.getElementById('registerDropdownItem');
+                const logoutItem = document.getElementById('logoutDropdownItem');
+                const mobileLoginLink = document.getElementById('mobileLoginLink');
+                const mobileRegisterLink = document.getElementById('mobileRegisterLink');
+                const mobileLogoutLink = document.getElementById('mobileLogoutLink');
+                
+                if (user) {
+                    // Пользователь авторизован
+                    if (userName) userName.textContent = user.name || 'Пользователь';
+                    if (userEmail) userEmail.textContent = user.email || 'Добро пожаловать!';
+                    if (loginItem) loginItem.style.display = 'none';
+                    if (registerItem) registerItem.style.display = 'none';
+                    if (logoutItem) logoutItem.style.display = 'flex';
+                    if (mobileLoginLink) mobileLoginLink.style.display = 'none';
+                    if (mobileRegisterLink) mobileRegisterLink.style.display = 'none';
+                    if (mobileLogoutLink) mobileLogoutLink.style.display = 'flex';
+                    
+                    // Обновляем аватар
+                    if (userAvatar && !user.avatar) {
+                        userAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || 'П')}&background=7c3aed&color=fff&size=100`;
+                    }
+                } else {
+                    // Пользователь не авторизован
+                    if (userName) userName.textContent = 'Гость';
+                    if (userEmail) userEmail.textContent = 'Войдите в аккаунт';
+                    if (loginItem) loginItem.style.display = 'flex';
+                    if (registerItem) registerItem.style.display = 'flex';
+                    if (logoutItem) logoutItem.style.display = 'none';
+                    if (mobileLoginLink) mobileLoginLink.style.display = 'flex';
+                    if (mobileRegisterLink) mobileRegisterLink.style.display = 'flex';
+                    if (mobileLogoutLink) mobileLogoutLink.style.display = 'none';
+                }
+                
+                // Обновляем баланс кошелька
+                const walletBalance = document.getElementById('walletBalance');
+                if (walletBalance) {
+                    const balance = localStorage.getItem('offer_wallet_balance') || '0';
+                    walletBalance.textContent = parseInt(balance).toLocaleString() + ' ₽';
+                }
+            }
+            
+            // 🔧 ВЫХОД ИЗ АККАУНТА
+            function setupLogout() {
+                const logoutItem = document.getElementById('logoutDropdownItem');
+                const mobileLogoutLink = document.getElementById('mobileLogoutLink');
+                
+                function logout() {
+                    if (confirm('Вы уверены, что хотите выйти?')) {
+                        localStorage.removeItem('offer_user');
+                        updateUserDropdown();
+                        window.location.href = '/login';
+                    }
+                }
+                
+                if (logoutItem) {
+                    logoutItem.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        logout();
+                    });
+                }
+                
+                if (mobileLogoutLink) {
+                    mobileLogoutLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        logout();
+                    });
+                }
+            }
+            
+            // 🔧 МОБИЛЬНОЕ МЕНЮ
+            if (mobileMenuToggle && mobileMenu && mobileMenuOverlay) {
+                function openMobileMenu() {
+                    mobileMenu.classList.add('show');
+                    mobileMenuOverlay.classList.add('show');
+                    document.body.style.overflow = 'hidden';
+                }
+                
+                function closeMobileMenu() {
+                    mobileMenu.classList.remove('show');
+                    mobileMenuOverlay.classList.remove('show');
+                    document.body.style.overflow = '';
+                }
+                
+                mobileMenuToggle.addEventListener('click', openMobileMenu);
+                mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+                
+                // Закрытие при клике на ссылку
+                document.querySelectorAll('.mobile-menu-link').forEach(link => {
+                    link.addEventListener('click', closeMobileMenu);
+                });
+                
+                // Закрытие при нажатии ESC
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') closeMobileMenu();
+                });
+            }
+            
+            // 🔧 ТЕМА (СВЕТЛАЯ/ТЁМНАЯ)
+            function initTheme() {
+                const savedTheme = localStorage.getItem('offer_theme') || 'light';
+                const isDark = savedTheme === 'dark';
+                
+                document.body.classList.toggle('dark-theme', isDark);
+                
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', function() {
+                        const isDarkNow = document.body.classList.contains('dark-theme');
+                        document.body.classList.toggle('dark-theme', !isDarkNow);
+                        localStorage.setItem('offer_theme', !isDarkNow ? 'dark' : 'light');
+                        
+                        // Анимация переключения
+                        themeToggle.style.transform = 'scale(0.9)';
+                        setTimeout(() => {
+                            themeToggle.style.transform = '';
+                        }, 150);
+                    });
+                }
+            }
+            
+            // 🔧 ПОИСК
+            function initSearch() {
+                if (searchInput && searchDropdown) {
+                    let searchTimeout;
+                    
+                    searchInput.addEventListener('input', function() {
+                        clearTimeout(searchTimeout);
+                        
+                        if (this.value.trim().length > 0) {
+                            searchDropdown.style.display = 'block';
+                            
+                            // Имитация поиска (в реальности - AJAX запрос)
+                            searchTimeout = setTimeout(() => {
+                                console.log('Ищем:', this.value);
+                            }, 300);
+                        } else {
+                            searchDropdown.style.display = 'none';
+                        }
+                    });
+                    
+                    searchInput.addEventListener('focus', function() {
+                        if (this.value.trim().length > 0) {
+                            searchDropdown.style.display = 'block';
+                        }
+                    });
+                    
+                    // Закрытие при клике вне поиска
+                    document.addEventListener('click', function(e) {
+                        if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+                            searchDropdown.style.display = 'none';
+                        }
+                    });
+                }
+            }
+            
+            // 🔧 КОРЗИНА
+            function initCart() {
+                function updateCartCounter() {
+                    try {
+                        const cart = JSON.parse(localStorage.getItem('offer_cart_v1') || '[]');
+                        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                        
+                        if (cartCounter) {
+                            cartCounter.textContent = totalItems;
+                            cartCounter.style.display = totalItems > 0 ? 'flex' : 'none';
+                        }
+                        
+                        if (mobileCartCounter) {
+                            mobileCartCounter.textContent = totalItems;
+                            mobileCartCounter.style.display = totalItems > 0 ? 'flex' : 'none';
+                        }
+                    } catch (e) {
+                        console.error('Ошибка обновления корзины:', e);
+                    }
+                }
+                
+                // Слушаем события обновления корзины
+                document.addEventListener('cart:updated', updateCartCounter);
+                
+                // Обновляем при загрузке
+                updateCartCounter();
+                
+                // Обновляем каждые 5 секунд (на случай изменений в других вкладках)
+                setInterval(updateCartCounter, 5000);
+            }
+            
+            // 🔧 ПОДСВЕТКА АКТИВНОЙ СТРАНИЦЫ
+            function highlightActivePage() {
+                const currentPage = window.location.pathname;
+                const navLinks = document.querySelectorAll('.nav-link, .mobile-menu-link');
+                
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href && currentPage.includes(href)) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+            
+            // 🔧 ИНИЦИАЛИЗАЦИЯ ВСЕХ ФУНКЦИЙ
+            function initNavbar() {
+                updateUserDropdown();
+                setupLogout();
+                initTheme();
+                initSearch();
+                initCart();
+                highlightActivePage();
+                
+                console.log('Navbar initialized');
+            }
+            
+            // Запуск
+            initNavbar();
+            
+            // 🔧 ГЛОБАЛЬНЫЙ ДОСТУП К ФУНКЦИЯМ
+            window.Navbar = {
+                updateUserDropdown,
+                updateCartCounter: initCart
+            };
+        });
+    </script>
+</body>
+</html>

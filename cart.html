@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина - OFFER</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            background: #7c3aed;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            background: #2d2d2d;
+            border: 1px solid #444;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        button {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #6d28d9;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+            color: #888;
+        }
+        .total {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #7c3aed;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛒 Корзина OFFER</h1>
+        <p>Здесь все товары, которые вы добавили</p>
+    </div>
+    
+    <div id="cartContent">
+        <!-- Товары появятся здесь -->
+        <div class="empty-cart" id="emptyCart">
+            <h3>Корзина пуста</h3>
+            <p>Добавьте товары из маркета</p>
+            <button onclick="window.location.href='market.html'">Перейти в маркет</button>
+        </div>
+    </div>
+    
+    <div id="cartTotal" style="display:none;">
+        <div class="total">Итого: <span id="totalPrice">0</span> ₽</div>
+        <button onclick="checkout()">Оформить заказ</button>
+        <button onclick="clearCart()" style="background:#dc2626;">Очистить корзину</button>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <button onclick="window.location.href='index.html'">← На главную</button>
+        <button onclick="window.location.href='market.html'">Продолжить покупки</button>
+    </div>
+
+    <script>
+        // ПРОСТАЯ КОРЗИНА
+        function loadCart() {
+            try {
+                return JSON.parse(localStorage.getItem('offer_cart') || '[]');
+            } catch {
+                return [];
+            }
+        }
+        
+        function updateCartDisplay() {
+            const cart = loadCart();
+            const cartContent = document.getElementById('cartContent');
+            const cartTotal = document.getElementById('cartTotal');
+            const emptyCart = document.getElementById('emptyCart');
+            
+            if (cart.length === 0) {
+                // Корзина пуста
+                emptyCart.style.display = 'block';
+                cartTotal.style.display = 'none';
+                return;
+            }
+            
+            // Скрываем сообщение "пусто"
+            emptyCart.style.display = 'none';
+            cartTotal.style.display = 'block';
+            
+            // Показываем товары
+            let html = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <h3 style="margin:0">${item.name}</h3>
+                            <p style="color:#aaa; margin:5px 0">${item.price} ₽ × ${item.quantity} шт.</p>
+                        </div>
+                        <div>
+                            <div style="font-size:20px; font-weight:bold; margin-bottom:10px">${itemTotal} ₽</div>
+                            <button onclick="changeQuantity(${index}, -1)">-</button>
+                            <span style="margin:0 10px">${item.quantity}</span>
+                            <button onclick="changeQuantity(${index}, 1)">+</button>
+                            <button onclick="removeItem(${index})" style="background:#dc2626; margin-left:10px">Удалить</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartContent.innerHTML = html;
+            document.getElementById('totalPrice').textContent = total;
+        }
+        
+        function changeQuantity(index, change) {
+            const cart = loadCart();
+            if (cart[index]) {
+                cart[index].quantity += change;
+                if (cart[index].quantity < 1) {
+                    cart.splice(index, 1);
+                }
+                localStorage.setItem('offer_cart', JSON.stringify(cart));
+                updateCartDisplay();
+            }
+        }
+        
+        function removeItem(index) {
+            if (confirm('Удалить этот товар?')) {
+                const cart = loadCart();
+                cart.splice(index, 1);
+                localStorage.setItem('offer_cart', JSON.stringify(cart));
+                updateCartDisplay();
+            }
+        }
+        
+        function clearCart() {
+            if (confirm('Очистить всю корзину?')) {
+                localStorage.removeItem('offer_cart');
+                updateCartDisplay();
+                alert('Корзина очищена!');
+            }
+        }
+        
+        function checkout() {
+            const cart = loadCart();
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+            
+            alert('Заказ оформлен! Сумма: ' + 
+                  document.getElementById('totalPrice').textContent + ' ₽');
+            
+            // Можно очистить корзину после заказа
+            // localStorage.removeItem('offer_cart');
+            // updateCartDisplay();
+        }
+        
+        // Загружаем корзину при открытии страницы
+        document.addEventListener('DOMContentLoaded', updateCartDisplay);
+    </script>
+</body>
+</html>

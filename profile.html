@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFFER - Мой профиль</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/pages/profile.css">
+</head>
+<body>
+    <div id="navbar-container"></div>
+    
+    <main class="profile-container">
+        <div class="profile-sidebar">
+            <div class="profile-avatar">
+                <div class="avatar-placeholder">👤</div>
+                <button class="btn-change-avatar">Изменить фото</button>
+            </div>
+            
+            <nav class="profile-menu">
+                <a href="profile.html" class="active">📊 Общая информация</a>
+                <a href="orders.html">📦 Мои заказы</a>
+                <a href="wallet.html">💳 Кошелёк</a>
+                <a href="support.html">🛟 Поддержка</a>
+                <a href="#" id="logoutBtn">🚪 Выйти</a>
+            </nav>
+        </div>
+        
+        <div class="profile-content">
+            <h1>Личный кабинет</h1>
+            
+            <div class="profile-info-card">
+                <h2>Основная информация</h2>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Имя и фамилия</label>
+                        <p id="userName">Загрузка...</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Электронная почта</label>
+                        <p id="userEmail">Загрузка...</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Телефон</label>
+                        <p id="userPhone">Загрузка...</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Дата регистрации</label>
+                        <p id="userJoined">Загрузка...</p>
+                    </div>
+                </div>
+                
+                <button class="btn-edit-profile">Редактировать профиль</button>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <h3>Всего заказов</h3>
+                    <p class="stat-number" id="totalOrders">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>В корзине</h3>
+                    <p class="stat-number" id="cartItems">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Баланс</h3>
+                    <p class="stat-number">0 ₽</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <div id="footer-container"></div>
+    
+    <script>
+        // Подключение компонентов
+        fetch('../components/navbar.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('navbar-container').innerHTML = data);
+            
+        fetch('../components/footer.html')
+            .then(response => response.text())
+            .then(data => document.getElementById('footer-container').innerHTML = data);
+        
+        // Загрузка данных пользователя
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('offer_user'));
+            
+            if (!user) {
+                alert('Вы не авторизованы!');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Заполняем данные
+            document.getElementById('userName').textContent = user.name || 'Не указано';
+            document.getElementById('userEmail').textContent = user.email || 'Не указано';
+            document.getElementById('userPhone').textContent = user.phone || 'Не указано';
+            document.getElementById('userJoined').textContent = 
+                new Date(user.joined || Date.now()).toLocaleDateString();
+            
+            // Статистика заказов
+            const orders = JSON.parse(localStorage.getItem('offer_orders') || '[]');
+            document.getElementById('totalOrders').textContent = orders.length;
+            
+            // Товары в корзине
+            const cart = JSON.parse(localStorage.getItem('offer_cart_v1') || '[]');
+            document.getElementById('cartItems').textContent = 
+                cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            // Выход из аккаунта
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('Выйти из аккаунта?')) {
+                    localStorage.removeItem('offer_user');
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

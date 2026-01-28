@@ -1,0 +1,239 @@
+/* Light Theme */
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1f5f9;
+    
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    
+    --border-color: #e2e8f0;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+/* Theme Transition */
+* {
+    transition: 
+        background-color 0.5s ease,
+        border-color 0.5s ease,
+        color 0.5s ease;
+}
+
+/* Theme Toggle Animation */
+.theme-toggle input:checked + .toggle-slider {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+/* Theme-specific adjustments */
+[data-theme="light"] .glass-header {
+    background: var(--glass-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="light"] .search-bar {
+    background: var(--bg-tertiary);
+}
+
+[data-theme="light"] .product-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="light"] .product-card:hover {
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        0 0 0 1px var(--primary);
+}
+
+[data-theme="light"] .toast {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+/* Dark mode optimizations */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+    }
+}
+
+/* Print styles */
+@media print {
+    .glass-header,
+    .fab,
+    .chat-widget,
+    .theme-toggle,
+    .notifications-btn {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .product-card {
+        break-inside: avoid;
+        border: 1px solid #ddd !important;
+    }
+}
+
+/* styles/themes.css */
+/* Дополнительные стили для темы */
+
+/* Темная тема по умолчанию */
+[data-theme="dark"] {
+    /* Дополнительные стили для темной темы */
+}
+
+/* Светлая тема */
+[data-theme="light"] {
+    /* Дополнительные стили для светлой темы */
+}
+
+/* Анимация перехода между темами */
+.theme-transition * {
+    transition: background-color 0.3s ease, 
+                border-color 0.3s ease,
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Специфичные стили для компонентов в разных темах */
+
+/* Карточки в светлой теме */
+[data-theme="light"] .glass-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Кнопки в светлой теме */
+[data-theme="light"] .btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+[data-theme="light"] .btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Формы в светлой теме */
+[data-theme="light"] .form-control {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .form-control:focus {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Навигация в светлой теме */
+[data-theme="light"] .navbar {
+    background: rgba(248, 250, 252, 0.9);
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .nav-link {
+    color: var(--text-secondary);
+}
+
+[data-theme="light"] .nav-link:hover {
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .nav-link.active {
+    color: var(--primary);
+}
+
+/* Поиск в светлой теме */
+[data-theme="light"] .search-input {
+    background: rgba(241, 245, 249, 0.9);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .search-input:focus {
+    background: white;
+    border-color: var(--primary);
+}
+
+/* Модальные окна в светлой теме */
+[data-theme="light"] .modal-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Тосты в светлой теме */
+[data-theme="light"] .toast {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Футер в светлой теме */
+[data-theme="light"] .footer {
+    background: var(--bg-secondary);
+    border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Scrollbar в светлой теме */
+[data-theme="light"] ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+    border: 2px solid var(--bg-secondary);
+}
+
+/* Выделение текста в светлой теме */
+[data-theme="light"] ::selection {
+    background: rgba(79, 70, 229, 0.2);
+    color: var(--text-primary);
+}
+
+/* Адаптивные стили для темы */
+@media (max-width: 768px) {
+    [data-theme="light"] .mobile-menu {
+        background: rgba(255, 255, 255, 0.95);
+    }
+    
+    [data-theme="light"] .mobile-menu-link {
+        color: var(--text-primary);
+        border-bottom-color: rgba(0, 0, 0, 0.1);
+    }
+    
+    [data-theme="light"] .mobile-menu-link:hover {
+        background: rgba(79, 70, 229, 0.1);
+    }
+}
+
+/* Print styles для темы */
+@media print {
+    [data-theme] {
+        --bg-primary: white !important;
+        --text-primary: black !important;
+        --text-secondary: #666 !important;
+        --border-color: #ddd !important;
+    }
+    
+    .theme-toggle,
+    .navbar,
+    .footer,
+    .chat-widget {
+        display: none !important;
+    }
+}

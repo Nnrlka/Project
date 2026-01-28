@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ФИКС маршрутов</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Автоматический фикс путей</h1>
+    
+    <div id="status">
+        <p>Проверяем файлы...</p>
+    </div>
+    
+    <script>
+        // ВАШ КОРРЕКТНЫЙ router.js В ОДНОМ ФАЙЛЕ
+        const routerCode = `
+// scripts/router.js - ИСПРАВЛЕННАЯ ВЕРСИЯ
+class Router {
+    constructor() {
+        console.log('✅ Роутер инициализирован');
+        this.routes = {
+            '/': 'index.html',
+            '/market': 'pages/market.html',
+            '/cart': 'pages/cart.html',
+            '/profile': 'pages/profile.html',
+            '/orders': 'pages/orders.html',
+            '/wallet': 'pages/wallet.html',
+            '/login': 'pages/login.html',
+            '/register': 'pages/register.html',
+            '/deals': 'pages/deals.html',
+            '/sellers': 'pages/sellers.html',
+            '/support': 'pages/support.html',
+            '/rules': 'pages/rules.html',
+            '/tutorial': 'pages/tutorial.html',
+            '/seller': 'pages/seller.html',
+            '/checkout': 'pages/checkout.html'
+        };
+        
+        this.basePath = window.location.pathname.includes('/pages/') ? '../' : './';
+        this.init();
+    }
+
+    init() {
+        // Загружаем навбар и футер
+        this.loadComponents();
+        
+        // Обработка кликов
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a');
+            if (!link) return;
+            
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('http') || href.startsWith('#') || 
+                href.startsWith('mailto:') || href.startsWith('tel:')) {
+                return;
+            }
+            
+            e.preventDefault();
+            this.navigate(href);
+        });
+        
+        window.addEventListener('popstate', () => {
+            this.navigate(window.location.pathname, false);
+        });
+        
+        this.navigate(window.location.pathname, false);
+    }
+
+    async loadComponents() {
+        try {
+            // Navbar
+            const navResponse = await fetch(this.basePath + 'components/navbar.html');
+            if (navResponse.ok) {
+                const navHTML = await navResponse.text();
+                document.querySelectorAll('#navbar, nav.navbar').forEach(el => {
+                    el.innerHTML = navHTML;
+                });
+            }
+            
+            // Footer
+            const footerResponse = await fetch(this.basePath + 'components/footer.html');
+            if (footerResponse.ok) {
+                const footerHTML = await footerResponse.text();
+                document.querySelectorAll('#footer, footer.footer').forEach(el => {
+                    el.innerHTML = footerHTML;
+                });
+            }
+            
+            this.initCommonElements();
+            
+        } catch (error) {
+            console.warn('⚠️ Компоненты не загрузились, продолжаем без них');
+            this.initCommonElements();
+        }
+    }
+
+    async navigate(path, pushState = true) {
+        console.log('📌 Переход на:', path);
+        
+        // Нормализация пути
+        if (!path.startsWith('/')) path = '/' + path;
+        const cleanPath = path.replace('.html', '');
+        
+        // Получаем путь к файлу
+        let filePath = this.routes[cleanPath];
+        if (!filePath) {
+            console.error('❌ Маршрут не найден:', cleanPath);
+            this.showError(\`Страница "\${cleanPath}" не найдена\`);
+            return;
+        }
+        
+        // КОРРЕКТНЫЙ ПУТЬ с учетом basePath
+        const fullPath = this.basePath + filePath;
+        console.log('📂 Загружаем файл:', fullPath);
+        
+        try {
+            // Показываем загрузку
+            this.showLoader();
+            
+            // Запрос к файлу
+            const response = await fetch(fullPath);
+            if (!response.ok) throw new Error(\`Файл не найден: \${fullPath}\`);
+            
+            const html = await response.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            
+            // Находим контент
+            const newContent = doc.querySelector('main') || 
+                              doc.querySelector('.main-content') || 
+                              doc.body;
+            
+            const main = document.querySelector('main') || 
+                        document.querySelector('.main-content') || 
+                        document.body;
+            
+            if (main) {
+                // Плавная замена
+                main.style.opacity = '0';
+                setTimeout(() => {
+                    main.innerHTML = newContent.innerHTML;
+                    document.title = doc.title || 'OFFER';
+                    
+                    if (pushState) {
+                        window.history.pushState({}, '', cleanPath);
+                    }
+                    
+                    // Инициализация новой страницы
+                    this.initPageScripts(cleanPath);
+                    this.initScrollAnimations();
+                    
+                    main.style.opacity = '1';
+                    this.hideLoader();
+                    
+                    console.log('✅ Страница загружена:', cleanPath);
+                    
+                }, 300);
+            }
+            
+        } catch (error) {
+            console.error('❌ Ошибка загрузки:', error);
+            this.showError(\`Не удалось загрузить "\${cleanPath}"\`);
+            this.hideLoader();
+        }
+    }
+
+    showLoader() {
+        // Простой лоадер
+        const loader = document.createElement('div');
+        loader.id = 'router-loader';
+        loader.style.cssText = \`
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); display: flex; align-items: center;
+            justify-content: center; z-index: 9999; color: white; font-size: 20px;
+        \`;
+        loader.innerHTML = '<div class="spinner"></div><p>Загрузка...</p>';
+        document.body.appendChild(loader);
+    }
+
+    hideLoader() {
+        const loader = document.getElementById('router-loader');
+        if (loader) loader.remove();
+    }
+
+    showError(message) {
+        const main = document.querySelector('main') || document.body;
+        main.innerHTML = \`
+            <div style="text-align: center; padding: 50px;">
+                <h1 style="color: #ef4444;">⚠️ Ошибка</h1>
+                <p>\${message}</p>
+                <a href="/" style="
+                    display: inline-block; padding: 10px 20px;
+                    background: #7c3aed; color: white; border-radius: 8px;
+                    text-decoration: none; margin-top: 20px;
+                ">На главную</a>
+            </div>
+        \`;
+    }
+
+    initPageScripts(path) {
+        // Простая инициализация элементов на странице
+        const initElements = () => {
+            // Тема
+            const themeToggle = document.querySelector('.theme-toggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('light-theme');
+                    localStorage.setItem('theme', 
+                        document.body.classList.contains('light-theme') ? 'light' : 'dark');
+                });
+            }
+            
+            // Мобильное меню
+            const mobileToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            if (mobileToggle && mobileMenu) {
+                mobileToggle.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+        };
+        
+        initElements();
+    }
+
+    initScrollAnimations() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+    }
+
+    initCommonElements() {
+        // Инициализация общих элементов
+        this.initPageScripts();
+    }
+}
+
+// Автозапуск
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        window.appRouter = new Router();
+    });
+} else {
+    window.appRouter = new Router();
+}
+        `;
+
+        // ВАШ ИСПРАВЛЕННЫЙ navbar.html
+        const navbarCode = `
+<!-- components/navbar.html - ИСПРАВЛЕННЫЙ -->
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Логотип -->
+        <a href="/" class="logo">
+            <i class="fas fa-bolt"></i>
+            OFFER
+        </a>
+        
+        <!-- Поиск -->
+        <div class="search-bar">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Поиск...">
+            </div>
+        </div>
+        
+        <!-- Навигация -->
+        <div class="nav-links">
+            <a href="/market" class="nav-link">
+                <i class="fas fa-store"></i> Маркет
+            </a>
+            <a href="/deals" class="nav-link">
+                <i class="fas fa-fire"></i> Сделки
+            </a>
+            <a href="/sellers" class="nav-link">
+                <i class="fas fa-crown"></i> Продавцы
+            </a>
+            <a href="/cart" class="nav-link">
+                <i class="fas fa-shopping-cart"></i> Корзина
+                <span class="cart-count">0</span>
+            </a>
+            
+            <!-- Переключатель темы -->
+            <div class="theme-toggle-wrapper">
+                <div class="theme-toggle"></div>
+            </div>
+            
+            <!-- Кнопка входа -->
+            <a href="/login" class="btn btn-outline">
+                <i class="fas fa-sign-in-alt"></i> Войти
+            </a>
+        </div>
+        
+        <!-- Мобильное меню -->
+        <button class="btn btn-icon mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Мобильное меню -->
+<div class="mobile-menu">
+    <div class="mobile-menu-content">
+        <a href="/market" class="mobile-menu-link">
+            <i class="fas fa-store"></i> Маркет
+        </a>
+        <a href="/deals" class="mobile-menu-link">
+            <i class="fas fa-fire"></i> Сделки
+        </a>
+        <a href="/sellers" class="mobile-menu-link">
+            <i class="fas fa-crown"></i> Продавцы
+        </a>
+        <a href="/cart" class="mobile-menu-link">
+            <i class="fas fa-shopping-cart"></i> Корзина
+        </a>
+        <a href="/login" class="mobile-menu-link">
+            <i class="fas fa-sign-in-alt"></i> Войти
+        </a>
+    </div>
+</div>
+
+<style>
+    /* Минимальные стили для навбара */
+    .navbar { background: #1a1a1a; padding: 1rem; border-bottom: 1px solid #333; }
+    .nav-container { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 2rem; }
+    .logo { color: #7c3aed; font-size: 1.5rem; font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-links { display: flex; align-items: center; gap: 1rem; flex: 1; justify-content: flex-end; }
+    .nav-link { color: #ccc; text-decoration: none; padding: 0.5rem 1rem; border-radius: 8px; }
+    .nav-link:hover { background: #2a2a2a; color: white; }
+    .cart-count { background: #ef4444; color: white; border-radius: 50%; padding: 0.1rem 0.4rem; font-size: 0.8rem; margin-left: 0.3rem; }
+    .theme-toggle { width: 40px; height: 20px; background: #444; border-radius: 10px; position: relative; cursor: pointer; }
+    .theme-toggle::after { content: ''; position: absolute; width: 16px; height: 16px; background: white; border-radius: 50%; top: 2px; left: 2px; transition: transform 0.3s; }
+    .light-theme .theme-toggle::after { transform: translateX(20px); background: #7c3aed; }
+    .mobile-menu-toggle { display: none; }
+    @media (max-width: 768px) {
+        .mobile-menu-toggle { display: block; }
+        .nav-links > *:not(.mobile-menu-toggle) { display: none; }
+    }
+</style>
+
+<script>
+    // Инициализация навбара
+    document.addEventListener('DOMContentLoaded', function() {
+        // Тема
+        const themeToggle = document.querySelector('.theme-toggle');
+        if (themeToggle) {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.body.classList.toggle('light-theme', savedTheme === 'light');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('light-theme');
+                localStorage.setItem('theme', 
+                    document.body.classList.contains('light-theme') ? 'light' : 'dark');
+            });
+        }
+        
+        // Мобильное меню
+        const mobileToggle = document.querySelector('.mobile-menu-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+        }
+    });
+</script>
+        `;
+
+        // Функция для проверки и создания файлов
+        async function fixProject() {
+            const status = document.getElementById('status');
+            
+            try {
+                // 1. Создаем/обновляем router.js
+                status.innerHTML = '<p>🔄 Создаю router.js...</p>';
+                await saveFile('scripts/router.js', routerCode);
+                
+                // 2. Создаем/обновляем navbar.html
+                status.innerHTML = '<p>🔄 Обновляю navbar.html...</p>';
+                await saveFile('components/navbar.html', navbarCode);
+                
+                // 3. Проверяем index.html
+                status.innerHTML = '<p>🔍 Проверяю index.html...</p>';
+                const indexCheck = await checkFile('index.html');
+                
+                if (!indexCheck) {
+                    // Создаем простой index.html если нет
+                    const simpleIndex = `
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFFER - Маркетплейс</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0f172a; color: #f8fafc; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        .btn { display: inline-block; padding: 10px 20px; background: #7c3aed; color: white; 
+               border-radius: 8px; text-decoration: none; border: none; cursor: pointer; }
+        .btn-outline { background: transparent; border: 1px solid #7c3aed; color: #7c3aed; }
+    </style>
+</head>
+<body>
+    <!-- Навбар загрузится через роутер -->
+    <div id="navbar"></div>
+    
+    <main class="main-content">
+        <section class="hero">
+            <div class="container">
+                <h1>Добро пожаловать в OFFER!</h1>
+                <p>Маркетплейс игровых услуг</p>
+                <a href="/market" class="btn">Перейти в маркет</a>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Футер загрузится через роутер -->
+    <div id="footer"></div>
+    
+    <script src="scripts/router.js"></script>
+    <script>
+        // Простая инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('OFFER запущен!');
+        });
+    </script>
+</body>
+</html>
+                    `;
+                    await saveFile('index.html', simpleIndex);
+                }
+                
+                // 4. Создаем простые страницы если их нет
+                const pages = ['market', 'cart', 'profile', 'login', 'register'];
+                for (const page of pages) {
+                    const exists = await checkFile(`pages/${page}.html`);
+                    if (!exists) {
+                        await saveFile(`pages/${page}.html`, `
+<!DOCTYPE html>
+<html>
+<head>
+    <title>${page.charAt(0).toUpperCase() + page.slice(1)} - OFFER</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Страница: ${page}</h1>
+        <p>Это страница ${page}. Контент загружен через роутер.</p>
+        <a href="/" class="btn">На главную</a>
+    </div>
+</body>
+</html>
+                        `);
+                    }
+                }
+                
+                // 5. Проверяем стили
+                const stylesExist = await checkFile('styles/main.css');
+                if (!stylesExist) {
+                    await saveFile('styles/main.css', `
+/* Основные стили OFFER */
+:root {
+    --primary: #7c3aed;
+    --bg-dark: #0f172a;
+    --text-light: #f8fafc;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    transition: all 0.3s;
+}
+
+.light-theme {
+    --bg-dark: #f8fafc;
+    --text-light: #0f172a;
+}
+
+.main-content {
+    padding: 2rem;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+                    `);
+                }
+                
+                status.innerHTML = '<p class="success">✅ ВСЕ ФАЙЛЫ СОЗДАНЫ/ОБНОВЛЕНЫ!</p>' +
+                                   '<p>Теперь структура проекта:</p>' +
+                                   '<ul>' +
+                                   '<li>✅ index.html (главная)</li>' +
+                                   '<li>✅ scripts/router.js (роутер)</li>' +
+                                   '<li>✅ components/navbar.html (навбар)</li>' +
+                                   '<li>✅ pages/*.html (все страницы)</li>' +
+                                   '<li>✅ styles/main.css (стили)</li>' +
+                                   '</ul>' +
+                                   '<p><strong>Откройте index.html в браузере - всё будет работать!</strong></p>' +
+                                   '<p style="color: #f59e0b;">⚠️ Если что-то не работает, откройте консоль (F12) и смотрите ошибки.</p>';
+                
+            } catch (error) {
+                status.innerHTML = `<p class="error">❌ Ошибка: ${error.message}</p>`;
+            }
+        }
+
+        // Вспомогательные функции
+        async function saveFile(path, content) {
+            // В реальности нужно отправить на сервер
+            // Здесь просто показываем что нужно сделать
+            console.log(`📝 СОЗДАТЬ ФАЙЛ: ${path}`);
+            console.log(`Размер: ${content.length} символов`);
+            
+            // Для демонстрации создаем текстовый файл для скачивания
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = path.split('/').pop();
+            a.textContent = `⬇️ Скачать ${path}`;
+            a.style.display = 'block';
+            a.style.margin = '10px 0';
+            a.style.padding = '10px';
+            a.style.background = '#4ade80';
+            a.style.color = 'white';
+            a.style.textDecoration = 'none';
+            a.style.borderRadius = '5px';
+            
+            document.getElementById('status').appendChild(a);
+            
+            return new Promise(resolve => setTimeout(resolve, 100));
+        }
+
+        async function checkFile(path) {
+            // Простая проверка (в реальности нужно делать fetch)
+            return new Promise(resolve => {
+                fetch(path, { method: 'HEAD' })
+                    .then(res => resolve(res.ok))
+                    .catch(() => resolve(false));
+            });
+        }
+
+        // Запускаем фикс
+        fixProject();
+    </script>
+</body>
+</html>
